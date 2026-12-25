@@ -1,5 +1,6 @@
 .worktrees/
 /target/
+/tools/publish-probe/Cargo.lock
 *.swp
 .DS_Store
 __pycache__/
