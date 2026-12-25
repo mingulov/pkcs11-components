@@ -3,6 +3,23 @@
 The three crates are versioned together. Public constants, serialized forms,
 errors, layouts, selection results, and features are semver-significant.
 
+## [0.2.4] - 2026-12-25
+
+Dependency maintenance release. No public API changes, no migration
+required, and no change to the proposed external-mu additions.
+
+### Changed
+
+- `pkcs11-module`: `libloading` 0.9.0 to 0.9.1.
+- `pkcs11-types`: `serde` 1.0.229 (since yanked) to 1.0.230, `toml` 1.1.8 to
+  1.2.3, `tracing` 0.1.44 to 0.1.45, and `zeroize` 1.9.1 to 1.9.2.
+- Lockfile refreshed to the latest semver-compatible transitive
+  dependencies. Dependency version requirements are unchanged.
+- CI/release workflows: packaging and compatibility tests on Rust 1.98.0 to
+  1.101.0, Kani 0.68.0 to 0.69.0, cargo-deny 0.20.2 to 0.22.3, Miri nightly
+  2026-09-17 to 2026-12-25, and the pinned `dtolnay/rust-toolchain` revision
+  updated. The minimum supported Rust version remains 1.88.
+
 ## [0.2.3] - 2026-11-02
 
 Bug-fix release. `select()` now walks the exact 68-slot legacy layout for

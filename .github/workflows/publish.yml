@@ -58,16 +58,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.88.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
-          toolchain: 1.98.0
+          toolchain: 1.101.0
       - name: Recheck the exact checkout before requesting credentials
         run: |
           python3 scripts/release_checks.py preflight --ref "$GITHUB_REF" --require-main
-          cargo +1.98.0 publish --workspace --locked --dry-run --registry crates-io
+          cargo +1.101.0 publish --workspace --locked --dry-run --registry crates-io
       - name: Check initial-publication credential
         if: inputs.mode == 'bootstrap'
         env:
@@ -90,7 +90,7 @@ jobs:
             pkcs11-abi|pkcs11-module|pkcs11-types) selection=(-p "$RELEASE_PACKAGE") ;;
             *) echo 'Invalid package selection' >&2; exit 1 ;;
           esac
-          cargo +1.98.0 publish --locked --registry crates-io "${selection[@]}"
+          cargo +1.101.0 publish --locked --registry crates-io "${selection[@]}"
       - name: Verify a fresh consumer from production crates.io
         if: inputs.package == 'workspace'
         run: |
