@@ -1,7 +1,7 @@
 # Releasing pkcs11-components
 
 All three crates share a version and an annotated `vVERSION` tag. They support
-Rust 1.88; packaging and publishing use Cargo 1.98.0. Cargo's
+Rust 1.88; packaging and publishing use Cargo 1.101.0. Cargo's
 [workspace publishing](https://blog.rust-lang.org/2025/09/18/Rust-1.90.0/)
 support checks unpublished workspace dependencies during a dry run and uploads
 them in dependency order. An upload can succeed for some crates and fail for
@@ -18,12 +18,12 @@ A failed, cancelled or skipped job prevents publication.
 | --- | --- |
 | Rust 1.88 / x86_64 | Check, unit/integration/example tests, doctests, rustfmt, Clippy, optimized tests |
 | Rust 1.88 / i686 | 32-bit Linux tests, native C layouts and `CK_ULONG` sentinel conversions |
-| Rust 1.98 / x86_64 | Tests on the pinned release toolchain |
+| Rust 1.101 / x86_64 | Tests on the pinned release toolchain |
 | Layout-only | Separate no-default-feature checks/tests; ABI zero dependencies, module only ABI |
 | Documentation | Rustdoc with warnings denied; docs.rs restricted to the documented Linux targets |
-| cargo-deny 0.20.2 | Dependency advisories, license allowlist, source restrictions |
-| Miri nightly-2026-09-17 | ABI/module tests, native parameter layouts, types width laws and sentinel integration tests |
-| Kani 0.68.0 | ABI selection, layout, read bounds and width-conversion properties within the proof harness bounds |
+| cargo-deny 0.22.3 | Dependency advisories, license allowlist, source restrictions |
+| Miri nightly-2026-12-25 | ABI/module tests, native parameter layouts, types width laws and sentinel integration tests |
+| Kani 0.69.0 | ABI selection, layout, read bounds and width-conversion properties within the proof harness bounds |
 | Packages | Archive contents and manifests; native and no_std consumers built from the archives on Rust 1.88 |
 | Release tooling | Python behavior tests and actionlint 1.7.12 |
 
@@ -50,8 +50,8 @@ instead of copying third-party crates to staging.
 1. **Check the real packages without uploading:**
 
    ```bash
-   cargo +1.98.0 publish --workspace --locked --dry-run --registry crates-io
-   cargo +1.98.0 package --workspace --locked
+   cargo +1.101.0 publish --workspace --locked --dry-run --registry crates-io
+   cargo +1.101.0 package --workspace --locked
    python3 scripts/release_checks.py archives --package-dir target/package
    python3 scripts/release_checks.py consumer --package-dir target/package --toolchain 1.88.0
    ```
