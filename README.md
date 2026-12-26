@@ -144,6 +144,25 @@ known-prefix sizes, selection results, acquisition bounds and error distinctions
 module paths, reexports, features, serialized forms, constants, and numeric
 discriminators.
 
+## Standards
+
+These crates describe types and function tables and can acquire an interface
+from a provider. The provider determines which operations are available.
+The external μ identifiers and `MuGenParams` follow the
+[TC working text for PKCS #11 v3.3](https://github.com/oasis-tcs/pkcs11/blob/b5ecd251d63ec4bb6a73d9677c4099bcd03c18e6/working/doc/spec/ml_dsa.md#L364-L406).
+They describe experimental parameter handling and do not add a v3.3
+function table.
+
+OASIS Open approved
+[PKCS #11 Specification Version 3.2](https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.2/os/pkcs11-spec-v3.2-os.html) and
+[PKCS #11 Profiles Version 3.2](https://docs.oasis-open.org/pkcs11/pkcs11-profiles/v3.2/os/pkcs11-profiles-v3.2-os.html)
+on 3 June 2026.
+
+The [OASIS trademark policy](https://www.oasis-open.org/policies-guidelines/trademark/)
+identifies “OASIS” and the names of its specifications as trademarks of OASIS Open.
+The cited standards are © 2026 OASIS Open. All rights reserved.
+This project is independent of OASIS Open.
+
 ## License
 
 Licensed under either [Apache License 2.0](LICENSE-APACHE) or the
